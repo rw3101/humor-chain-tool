@@ -74,23 +74,29 @@ export default async function ChainsPage({
                   <td className="px-4 py-3 text-right">{c.prompt_chain_steps?.[0]?.count ?? 0}</td>
                   <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{fmtDate(c.created_at)}</td>
                   <td className="px-4 py-3">
-                    <form className="flex items-center justify-end gap-2">
+                    <form className="flex flex-wrap items-center justify-end gap-2">
                       <a
                         href={`/chains/${c.id}/run`}
-                        className="rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-500"
+                        className="shrink-0 whitespace-nowrap rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-500"
                       >
                         ▶ Run
                       </a>
                       <a
+                        href={`/chains/${c.id}/media`}
+                        className="shrink-0 whitespace-nowrap rounded-full border border-slate-300 px-3 py-1 text-xs font-semibold hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-700"
+                      >
+                        📷 Media
+                      </a>
+                      <a
                         href={`/chains/${c.id}`}
-                        className="rounded-full border border-slate-300 px-3 py-1 text-xs font-semibold hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-700"
+                        className="shrink-0 whitespace-nowrap rounded-full border border-slate-300 px-3 py-1 text-xs font-semibold hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-700"
                       >
                         Manage
                       </a>
                       <ConfirmButton
                         action={deleteChain.bind(null, String(c.id))}
                         message={`Delete the chain "${c.name}"? This cannot be undone.`}
-                        className="rounded-full border border-red-200 px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950"
+                        className="shrink-0 whitespace-nowrap rounded-full border border-red-200 px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950"
                       >
                         Delete
                       </ConfirmButton>
